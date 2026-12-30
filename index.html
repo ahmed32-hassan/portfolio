@@ -1,404 +1,1276 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أحمد حسن | مطور ويب متكامل (Full-Stack Developer)</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description"
+    content="الموقع الشخصي لأحمد حسن، مطور ويب Full-Stack. استعرض المشاريع والمهارات وتواصل مباشرة.">
+  <title>أحمد حسن | مطور Full-Stack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
   <style>
     :root {
-      --primary-color: #2563eb;
-      --dark-bg: #0f172a;
-      --card-bg: #1e293b;
-      --text-muted-light: #cbd5e1;
+      --bg: #090d18;
+      --surface: #101827;
+      --surface2: #131f31;
+      --line: rgba(255, 255, 255, .09);
+      --text: #f4f7fb;
+      --muted: #a6b2c4;
+      --blue: #5b8cff;
+      --cyan: #55d6e8;
+      --radius: 22px;
+      --max: 1160px;
     }
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--dark-bg);
-      color: #f8fafc;
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
       scroll-behavior: smooth;
+      scroll-padding-top: 90px
     }
-    .navbar {
-      background-color: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Cairo", sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden
     }
-    .hero-section {
-      min-height: 85vh;
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: auto
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .accent {
+      color: var(--cyan)
+    }
+
+    .section {
+      padding: 100px 0
+    }
+
+    .section-head {
+      margin-bottom: 38px
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .3px
+    }
+
+    .eyebrow:before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: var(--cyan);
+      border-radius: 9px
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.35;
+      margin: 10px 0 0;
+      font-weight: 900
+    }
+
+    .section-desc {
+      max-width: 650px;
+      color: var(--muted);
+      margin: 12px 0 0
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9, 13, 24, .82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav-inner {
+      height: 76px;
       display: flex;
       align-items: center;
-      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.22), transparent 50%);
+      justify-content: space-between;
+      gap: 24px
     }
-    .section-padding { padding: 75px 0; }
-    .custom-card {
-      background-color: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.25rem;
+      white-space: nowrap
     }
-    .custom-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+
+    .brand span {
+      color: var(--cyan)
     }
-    .text-soft { color: var(--text-muted-light); }
-    .form-control {
-      background-color: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #f8fafc;
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      color: #c1cada;
+      font-size: .92rem
     }
-    .form-control:focus {
-      background-color: #0f172a;
-      color: #f8fafc;
-      border-color: var(--primary-color);
-      box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+
+    .nav-links a {
+      transition: .2s
     }
-    footer { border-top: 1px solid rgba(255, 255, 255, 0.08); }
-    .hidden { display: none !important; }
+
+    .nav-links a:hover {
+      color: var(--cyan)
+    }
+
+    .nav-cta,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 12px;
+      padding: 11px 19px;
+      font-weight: 700;
+      transition: .2s;
+      border: 1px solid transparent;
+      cursor: pointer
+    }
+
+    .nav-cta,
+    .btn-primary {
+      background: linear-gradient(135deg, #477cff, #3262db);
+      color: white;
+      box-shadow: 0 10px 28px rgba(60, 111, 240, .2)
+    }
+
+    .nav-cta:hover,
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08)
+    }
+
+    .btn-outline {
+      border-color: rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .025);
+      color: var(--text)
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan)
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      color: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.2rem
+    }
+
+    .hero {
+      position: relative;
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      padding: 88px 0 95px;
+      isolation: isolate
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 650px;
+      height: 650px;
+      right: -220px;
+      top: -210px;
+      background: radial-gradient(circle, rgba(63, 116, 255, .22), transparent 67%);
+      pointer-events: none
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 500px;
+      height: 500px;
+      left: -220px;
+      bottom: -260px;
+      background: radial-gradient(circle, rgba(48, 201, 220, .1), transparent 70%)
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 65px
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(85, 214, 232, .2);
+      background: rgba(85, 214, 232, .06);
+      color: #a8f2f5;
+      border-radius: 30px;
+      padding: 7px 14px;
+      font-size: .86rem;
+      font-weight: 700
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #59dfb0;
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(89, 223, 176, .12)
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6.5vw, 5rem);
+      line-height: 1.22;
+      margin: 22px 0 18px;
+      font-weight: 900;
+      letter-spacing: -1.5px
+    }
+
+    h1 .name {
+      display: block;
+      color: var(--cyan)
+    }
+
+    .hero-copy {
+      font-size: 1.08rem;
+      color: #b2bfd0;
+      max-width: 650px;
+      margin: 0 0 28px
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-top: 42px;
+      color: var(--muted);
+      font-size: .88rem
+    }
+
+    .hero-meta strong {
+      display: block;
+      color: #fff;
+      font-size: 1.1rem
+    }
+
+    .visual {
+      position: relative;
+      min-height: 440px;
+      display: grid;
+      place-items: center
+    }
+
+    .visual-glow {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(72, 127, 255, .23), rgba(72, 127, 255, .02) 68%, transparent 70%);
+      filter: blur(5px)
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: min(330px, 82vw);
+      aspect-ratio: 4/4.6;
+      border-radius: 34px;
+      border: 1px solid rgba(120, 164, 255, .3);
+      padding: 12px;
+      background: linear-gradient(145deg, rgba(91, 140, 255, .18), rgba(255, 255, 255, .025));
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .42);
+      transform: rotate(-3deg)
+    }
+
+    .portrait-inner {
+      height: 100%;
+      border-radius: 25px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #1a2a43, #0d1524);
+      display: grid;
+      place-items: center;
+      position: relative
+    }
+
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .portrait-placeholder {
+      text-align: center;
+      padding: 25px;
+      color: #c5d2e5
+    }
+
+    .portrait-placeholder .code-mark {
+      font-size: 3.2rem;
+      color: var(--cyan);
+      font-weight: 900;
+      line-height: 1.2
+    }
+
+    .portrait-placeholder p {
+      margin: 8px 0 0;
+      font-size: .9rem
+    }
+
+    .float-card {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 16px;
+      background: #111d2d;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, .3);
+      font-size: .86rem
+    }
+
+    .float-card b {
+      display: block;
+      font-size: .92rem
+    }
+
+    .float-card small {
+      color: var(--muted)
+    }
+
+    .float-icon {
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: rgba(85, 214, 232, .12);
+      color: var(--cyan);
+      font-size: 1.1rem
+    }
+
+    .float-one {
+      top: 50px;
+      right: -25px
+    }
+
+    .float-two {
+      bottom: 45px;
+      left: -35px
+    }
+
+    .about-card,
+    .skill-card,
+    .project-card,
+    .edu-card,
+    .contact-card {
+      background: linear-gradient(145deg, rgba(19, 31, 49, .92), rgba(13, 21, 34, .95));
+      border: 1px solid var(--line);
+      border-radius: var(--radius)
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px
+    }
+
+    .about-card {
+      padding: 32px
+    }
+
+    .about-card p {
+      color: var(--muted);
+      margin: 12px 0 0
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 24px
+    }
+
+    .point {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .02)
+    }
+
+    .point strong {
+      display: block;
+      font-size: .94rem
+    }
+
+    .point span {
+      font-size: .8rem;
+      color: var(--muted)
+    }
+
+    .info-card {
+      padding: 30px;
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(67, 111, 210, .16), rgba(16, 24, 39, .9));
+      border: 1px solid rgba(91, 140, 255, .2)
+    }
+
+    .info-card h3 {
+      margin: 0 0 18px;
+      font-size: 1.2rem
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: .92rem
+    }
+
+    .info-row:last-child {
+      border: 0
+    }
+
+    .info-row span {
+      color: var(--muted)
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px
+    }
+
+    .skill-card {
+      padding: 22px;
+      min-height: 145px;
+      transition: .25s
+    }
+
+    .skill-card:hover,
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(85, 214, 232, .32)
+    }
+
+    .skill-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(91, 140, 255, .13);
+      color: #91b2ff;
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin-bottom: 14px
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      margin: 0 0 5px
+    }
+
+    .skill-card p {
+      font-size: .82rem;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px
+    }
+
+    .project-card {
+      overflow: hidden;
+      transition: .25s;
+      display: flex;
+      flex-direction: column
+    }
+
+    .project-cover {
+      height: 190px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #152b4b, #0c1422);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .project-cover:before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 1px solid rgba(119, 165, 255, .2);
+      box-shadow: 0 0 0 25px rgba(119, 165, 255, .035), 0 0 0 50px rgba(119, 165, 255, .025)
+    }
+
+    .mock-window {
+      position: relative;
+      width: 72%;
+      height: 72%;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 12px;
+      background: rgba(8, 14, 24, .78);
+      padding: 13px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, .3);
+      transform: rotate(-3deg)
+    }
+
+    .mock-top {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 14px
+    }
+
+    .mock-top i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6885b6
+    }
+
+    .mock-line {
+      height: 7px;
+      border-radius: 5px;
+      background: rgba(127, 164, 226, .25);
+      margin: 9px 0;
+      width: 85%
+    }
+
+    .mock-line.short {
+      width: 48%
+    }
+
+    .mock-line.blue {
+      width: 62%;
+      background: rgba(85, 214, 232, .6);
+      height: 13px
+    }
+
+    .cover-symbol {
+      position: absolute;
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(115, 163, 255, .2)
+    }
+
+    .project-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px
+    }
+
+    .project-top h3 {
+      margin: 0;
+      font-size: 1.18rem
+    }
+
+    .status {
+      font-size: .75rem;
+      padding: 4px 10px;
+      border-radius: 30px;
+      background: rgba(66, 214, 160, .1);
+      color: #72e2b8;
+      white-space: nowrap
+    }
+
+    .status.pending {
+      background: rgba(255, 190, 85, .1);
+      color: #ffd28a
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: .9rem;
+      margin: 13px 0 17px
+    }
+
+    .tags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      margin-bottom: 20px
+    }
+
+    .tags span {
+      font-size: .72rem;
+      color: #b9d2ff;
+      border: 1px solid rgba(91, 140, 255, .2);
+      background: rgba(91, 140, 255, .08);
+      padding: 4px 9px;
+      border-radius: 7px
+    }
+
+    .project-link {
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: .9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .project-link:hover {
+      gap: 13px
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px
+    }
+
+    .edu-card {
+      padding: 26px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .edu-card:before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(var(--cyan), var(--blue))
+    }
+
+    .edu-card .year {
+      font-size: .8rem;
+      color: var(--cyan);
+      font-weight: 700
+    }
+
+    .edu-card h3 {
+      margin: 8px 0;
+      font-size: 1.12rem
+    }
+
+    .edu-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 22px;
+      align-items: stretch
+    }
+
+    .contact-card {
+      padding: 30px
+    }
+
+    .contact-info {
+      background: linear-gradient(145deg, rgba(56, 104, 204, .2), rgba(15, 24, 39, .95))
+    }
+
+    .contact-info h3 {
+      font-size: 1.35rem;
+      margin: 0 0 10px
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: .92rem
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px
+    }
+
+    .socials a {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: .86rem;
+      color: #dce7f8;
+      transition: .2s
+    }
+
+    .socials a:hover {
+      border-color: var(--cyan);
+      color: var(--cyan)
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .field.full {
+      grid-column: 1/-1
+    }
+
+    label {
+      font-size: .84rem;
+      color: #dce5f2
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: #0a1220;
+      color: white;
+      border-radius: 11px;
+      padding: 12px 14px;
+      outline: none;
+      transition: .2s
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(91, 140, 255, .12)
+    }
+
+    textarea {
+      min-height: 125px;
+      resize: vertical
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: .78rem;
+      margin: 10px 0 0
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: .84rem
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center
+    }
+
+    .to-top {
+      color: var(--cyan)
+    }
+
+    @media(max-width:900px) {
+      .nav-links {
+        gap: 14px
+      }
+
+      .hero-grid {
+        gap: 25px
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .float-one {
+        right: -5px
+      }
+
+      .float-two {
+        left: -5px
+      }
+    }
+
+    @media(max-width:700px) {
+      .container {
+        width: min(100% - 30px, var(--max))
+      }
+
+      .section {
+        padding: 72px 0
+      }
+
+      .nav-inner {
+        height: 68px
+      }
+
+      .menu-btn {
+        display: block
+      }
+
+      .nav-cta {
+        display: none
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        background: #0d1524;
+        border-bottom: 1px solid var(--line);
+        padding: 14px 22px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px
+      }
+
+      .nav-links.open {
+        display: flex
+      }
+
+      .nav-links a {
+        padding: 8px 0
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 65px 0 75px
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center
+      }
+
+      .hero-copy {
+        margin-inline: auto
+      }
+
+      .hero-actions,
+      .hero-meta {
+        justify-content: center
+      }
+
+      .visual {
+        min-height: 380px;
+        grid-row: 1
+      }
+
+      .portrait-frame {
+        width: 250px
+      }
+
+      .visual-glow {
+        width: 280px;
+        height: 280px
+      }
+
+      .float-one {
+        top: 25px;
+        right: 0
+      }
+
+      .float-two {
+        bottom: 25px;
+        left: 0
+      }
+
+      .about-layout,
+      .contact-wrap {
+        grid-template-columns: 1fr
+      }
+
+      .projects-grid,
+      .education-grid {
+        grid-template-columns: 1fr
+      }
+
+      .section-head {
+        text-align: center
+      }
+
+      .section-desc {
+        margin-inline: auto
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center
+      }
+    }
+
+    @media(max-width:440px) {
+      h1 {
+        font-size: 2.55rem
+      }
+
+      .hero-copy {
+        font-size: .96rem
+      }
+
+      .skills-grid {
+        gap: 10px
+      }
+
+      .skill-card {
+        padding: 16px;
+        min-height: 135px
+      }
+
+      .about-points {
+        grid-template-columns: 1fr
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .field.full {
+        grid-column: auto
+      }
+
+      .float-card {
+        padding: 9px 11px;
+        font-size: .75rem
+      }
+
+      .float-card b {
+        font-size: .8rem
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important
+      }
+    }
   </style>
 </head>
+
 <body>
-
-  <!-- التنقل -->
-  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-    <div class="container">
-      <a class="navbar-brand fw-bold fs-4 text-primary" href="#hero" id="nav-brand">أحمد حسن</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2 align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="#hero" data-lang="home">الرئيسية</a></li>
-          <li class="nav-item"><a class="nav-link" href="#about" data-lang="about">من أنا</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills" data-lang="skills">المهارات</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects" data-lang="projects">المشاريع</a></li>
-          <li class="nav-item"><a class="nav-link" href="#education" data-lang="education">التعليم</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact" data-lang="contact">تواصل معي</a></li>
-          <li class="nav-item ms-lg-2">
-            <button id="lang-btn" class="btn btn-outline-primary btn-sm px-3">EN</button>
-          </li>
-        </ul>
-      </div>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home"> <span>متاح للعمل الحر</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="القائمة الرئيسية">
+        <a href="#home">الرئيسية</a><a href="#about">نبذة عني</a><a href="#skills">المهارات</a>
+        <a href="#projects">المشاريع</a><a href="#contact">تواصل معي</a>
+      </nav>
+      <a class="nav-cta" href="#contact">لنتحدث عن مشروعك <span>↖</span></a>
     </div>
-  </nav>
+  </header>
 
-  <!-- الترحيب -->
-  <section id="hero" class="hero-section text-center text-lg-start">
-    <div class="container">
-      <div class="row align-items-center justify-content-center">
-        <!-- مساحة الصورة الشخصية -->
-        <div class="col-lg-4 text-center mb-4 mb-lg-0">
-          <div class="custom-card p-4 d-inline-block">
-            <!-- ضع رابط صورتك هنا في خانة الـ src -->
-            <img src="ahmed.jpeg" alt="أحمد حسن" class="img-fluid rounded-circle mb-3" style="width: 200px; height: 200px; object-fit: cover; border: 3px solid var(--primary-color);" onerror="this.src='https://via.placeholder.com/200?text=صورتك+هنا';">
-            <h2 class="h5 fw-bold mb-1">أحمد حسن</h2>
-            <p class="text-primary small mb-0">Full-Stack Developer</p>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker"><span class="live-dot"></span> اهلا بك في مساحتي الرقمية</div>
+          <h1>أحمد السعدني<span class="name">  Full-Stack Developer</span></h1>
+          <p class="hero-copy"> ببني تجارب ويب عملية تجمع بين التصميم والتطوير والأداء</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">استكشف مشاريعي <span>↙</span></a>
+            <a class="btn btn-outline" href="#contact">تواصل معي</a>
+          </div>
+          <div class="hero-meta" dir="ltr">
+            <div><strong>Business Information Systems Graduate</strong></div>
+            <div><strong>Front-End Development</strong> </div>
+            <div><strong>Back-End Development</strong> </div>
           </div>
         </div>
-        <!-- النصوص -->
-        <div class="col-lg-8">
-          <p class="text-primary fw-semibold mb-2" data-lang="hero_greeting">أهلاً بك في معرض أعمالي</p>
-          <h1 class="display-5 fw-bold mb-3" data-lang="hero_title">أنا أحمد حسن، مطور ويب متكامل (Full-Stack Developer)</h1>
-          <p class="lead text-soft mb-4" data-lang="hero_subtitle">أصمم وأطور تطبيقات ويب متكاملة من البداية للنهاية؛ أجمع بين واجهات المستخدم العصرية وأنظمة التحكم وقواعد البيانات بكفاءة واحترافية.</p>
-          <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
-            <a href="#projects" class="btn btn-primary btn-lg px-4" data-lang="cta_projects">استعرض مشاريعي</a>
-            <a href="#contact" class="btn btn-outline-light btn-lg px-4" data-lang="cta_contact">تواصل معي</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- من أنا (محدثة لتشمل الفرونت والباك إند) -->
-  <section id="about" class="section-padding">
-    <div class="container">
-      <div class="custom-card p-4 p-md-5">
-        <h2 class="fw-bold mb-4 text-primary" data-lang="about_title">من أنا</h2>
-        <p class="fs-5 text-soft mb-3" data-lang="about_p1">أهلاً بك، أنا أحمد حسن، مطور ويب متكامل (Full-Stack Developer). شغفي هو بناء حلول رقمية شاملة؛ لا أكتفي بتصميم الواجهات الجذابة والسريعة، بل أمتلك القدرة على بناء الأنظمة الخلفية وإدارة قواعد البيانات لتقديم تطبيقات ويب متكاملة وقوية.</p>
-        <p class="text-soft mb-0" data-lang="about_p2">هدفي هو تقديم تجربة برمجية احترافية، من التخطيط والتطوير وصولاً إلى المتابعة المستمرة والدعم الفني بعد التسليم، لضمان استقرار وتطور أعمالك على الإنترنت.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- المهارات (شاملة الفرونت إند والباك إند) -->
-  <section id="skills" class="section-padding">
-    <div class="container">
-      <h2 class="fw-bold text-center mb-5 text-primary" data-lang="skills_title">المهارات</h2>
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4"><div class="custom-card p-4 h-100"><div class="d-flex justify-content-between mb-2"><span class="fw-bold fs-5">HTML5</span><span class="text-primary fw-semibold">95%</span></div><div class="progress" style="height: 10px; background-color: #0f172a;"><div class="progress-bar bg-primary" style="width: 95%;"></div></div></div></div>
-        <div class="col-md-6 col-lg-4"><div class="custom-card p-4 h-100"><div class="d-flex justify-content-between mb-2"><span class="fw-bold fs-5">CSS3</span><span class="text-primary fw-semibold">90%</span></div><div class="progress" style="height: 10px; background-color: #0f172a;"><div class="progress-bar bg-primary" style="width: 90%;"></div></div></div></div>
-        <div class="col-md-6 col-lg-4"><div class="custom-card p-4 h-100"><div class="d-flex justify-content-between mb-2"><span class="fw-bold fs-5">JavaScript (ES6+)</span><span class="text-primary fw-semibold">85%</span></div><div class="progress" style="height: 10px; background-color: #0f172a;"><div class="progress-bar bg-primary" style="width: 85%;"></div></div></div></div>
-        <div class="col-md-6 col-lg-4"><div class="custom-card p-4 h-100"><div class="d-flex justify-content-between mb-2"><span class="fw-bold fs-5">Bootstrap 5 & React</span><span class="text-primary fw-semibold">85%</span></div><div class="progress" style="height: 10px; background-color: #0f172a;"><div class="progress-bar bg-primary" style="width: 85%;"></div></div></div></div>
-        <div class="col-md-6 col-lg-4"><div class="custom-card p-4 h-100"><div class="d-flex justify-content-between mb-2"><span class="fw-bold fs-5">PHP & OOP</span><span class="text-primary fw-semibold">80%</span></div><div class="progress" style="height: 10px; background-color: #0f172a;"><div class="progress-bar bg-primary" style="width: 80%;"></div></div></div></div>
-        <div class="col-md-6 col-lg-4"><div class="custom-card p-4 h-100"><div class="d-flex justify-content-between mb-2"><span class="fw-bold fs-5">Databases & Laravel</span><span class="text-primary fw-semibold">75%</span></div><div class="progress" style="height: 10px; background-color: #0f172a;"><div class="progress-bar bg-primary" style="width: 75%;"></div></div></div></div>
-        <div class="col-md-6 col-lg-4"><div class="custom-card p-4 h-100"><div class="d-flex justify-content-between mb-2"><span class="fw-bold fs-5">Git & GitHub</span><span class="text-primary fw-semibold">85%</span></div><div class="progress" style="height: 10px; background-color: #0f172a;"><div class="progress-bar bg-primary" style="width: 85%;"></div></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- المشاريع -->
-  <section id="projects" class="section-padding">
-    <div class="container">
-      <h2 class="fw-bold text-center mb-5 text-primary" data-lang="projects_title">المشاريع المميزة</h2>
-      <div class="row g-4">
-        <!-- المحامي -->
-        <div class="col-md-6 col-lg-4">
-          <div class="custom-card p-4 h-100 d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-                <h3 class="h5 fw-bold mb-0" data-lang="proj1_title">موقع مكتب محاماة</h3>
-                <span class="badge bg-success" data-lang="proj_live">منشور</span>
-              </div>
-              <p class="text-soft small mb-4" data-lang="proj1_desc">موقع تعريفي احترافي ومتجاوب لمكتب محاماة، يعرض الخدمات القانونية، نبذة عن المكتب، وزر تواصل مباشر عبر واتساب.</p>
-              <div class="d-flex flex-wrap gap-2 mb-4">
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">HTML</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">CSS</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">Bootstrap</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">JavaScript</span>
+        <div class="visual" aria-label="الصورة الشخصية">
+          <div class="visual-glow"></div>
+          <div class="portrait-frame">
+            <div class="portrait-inner">
+              <img src="ahmed.jpeg" alt="الصورة الشخصية لأحمد حسن"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+              <div class="portrait-placeholder" style="display:none">
+                <div class="code-mark">&lt;/&gt;</div><b>Ahmed Hassan</b>
+                <!-- <p>أضف صورتك باسم ahmed.jpeg</p> -->
               </div>
             </div>
-            <a href="https://ahmed32-hassan.github.io/lawyer-website/" target="_blank" rel="noopener noreferrer" class="btn btn-primary w-100" data-lang="proj_visit">زيارة الموقع</a>
           </div>
-        </div>
-
-        <!-- البورتفوليو الشخصي -->
-        <div class="col-md-6 col-lg-4">
-          <div class="custom-card p-4 h-100 d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-                <h3 class="h5 fw-bold mb-0" data-lang="proj2_title">بورتفوليو شخصي تفاعلي</h3>
-                <span class="badge bg-success" data-lang="proj_live">منشور</span>
-              </div>
-              <p class="text-soft small mb-4" data-lang="proj2_desc">معرض أعمال شخصي ثنائي اللغة مبني بـ Bootstrap 5 وReact لعرض المهارات والمشاريع.</p>
-              <div class="d-flex flex-wrap gap-2 mb-4">
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">HTML5</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">CSS3</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">Bootstrap 5</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">React</span>
-              </div>
-            </div>
-            <a href="#hero" class="btn btn-primary w-100" data-lang="proj_here">أنت هنا الآن</a>
+          <div class="float-card float-one"><span class="float-icon">&lt;/&gt;</span>
+            <div><b>تطوير الويب</b><small>واجهات وأنظمة</small></div>
           </div>
-        </div>
-
-        <!-- إي كوميرس -->
-        <div class="col-md-6 col-lg-4">
-          <div class="custom-card p-4 h-100 d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-                <h3 class="h5 fw-bold mb-0" data-lang="proj3_title">واجهة متجر إلكتروني</h3>
-                <span class="badge bg-warning text-dark" data-lang="proj_plan">قيد التطوير</span>
-              </div>
-              <p class="text-soft small mb-4" data-lang="proj3_desc">تصميم واجهة متجر إلكتروني عصرية لعرض المنتجات وتجهيز الطلب للإرسال المباشر.</p>
-              <div class="d-flex flex-wrap gap-2 mb-4">
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">HTML5</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">CSS3</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">Bootstrap 5</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">React</span>
-              </div>
-            </div>
-            <button class="btn btn-outline-secondary w-100" disabled data-lang="proj_soon">قريباً</button>
-          </div>
-        </div>
-
-        <!-- معرض سيارات فاخرة -->
-        <div class="col-md-6 col-lg-4">
-          <div class="custom-card p-4 h-100 d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-                <h3 class="h5 fw-bold mb-0" data-lang="proj4_title">معرض سيارات فاخرة</h3>
-                <span class="badge bg-warning text-dark" data-lang="proj_plan">قيد التطوير</span>
-              </div>
-              <p class="text-soft small mb-4" data-lang="proj4_desc">منصة رقمية متقدمة لعرض السيارات الفاخرة مع نظام تصفية متطور، تفاصيل المواصفات، ونظام تواصل مباشر لحجز المعاينة.</p>
-              <div class="d-flex flex-wrap gap-2 mb-4">
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">HTML5</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">CSS3</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">Bootstrap 5</span>
-                <span class="badge bg-primary bg-opacity-25 text-info px-2 py-1">React</span>
-              </div>
-            </div>
-            <button class="btn btn-outline-secondary w-100" disabled data-lang="proj_soon">قريباً</button>
+          <div class="float-card float-two"><span class="float-icon">✦</span>
+            <div><b>تطوير مستمر</b><small>ابتكار وتطوير حلول رقمية </small></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- التعليم -->
-  <section id="education" class="section-padding">
-    <div class="container">
-      <h2 class="fw-bold text-center mb-5 text-primary" data-lang="education_title">التعليم والتطوير</h2>
-      <div class="row g-4">
-        <div class="col-md-6">
-          <div class="custom-card p-4 h-100">
-            <h3 class="h5 fw-bold mb-2" data-lang="edu1_title">تطوير الواجهات الأمامية</h3>
-            <p class="text-primary small fw-semibold mb-2" data-lang="edu1_place">دراسة ذاتية وتطبيق عملي</p>
-            <p class="text-soft mb-0" data-lang="edu1_desc">إتقان HTML5 وCSS3 وJavaScript وBootstrap 5 وأساسيات React لبناء مشاريع متجاوبة مرفوعة على GitHub Pages.</p>
-          </div>
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">About Me </span>
+          <h2>من أنا؟</h2>
+          <!-- <p class="section-desc">خلف كل مشروع فكرة، ودوري هو المساعدة في تحويلها إلى تجربة رقمية مفهومة وعملية.</p> -->
         </div>
-        <div class="col-md-6">
-          <div class="custom-card p-4 h-100">
-            <h3 class="h5 fw-bold mb-2" data-lang="edu2_title">تطوير الأنظمة وقواعد البيانات (Back-End)</h3>
-            <p class="text-primary small fw-semibold mb-2" data-lang="edu2_place">مسار متقدم</p>
-            <p class="text-soft mb-0" data-lang="edu2_desc">التعمق في PHP والبرمجة كائنية التوجه (OOP)، تصميم وإدارة قواعد البيانات، والعمل بإطار العمل الاحترافي Laravel.</p>
-          </div>
+        <div class="about-layout">
+          <article class="about-card">
+            <!-- <h3> أنا أحمد حسن</h3> -->
+            <p>خريج نظم معلومات الاعمال وعندي اهتمام بالجانب التقني و الاداري وبسعي اني اقدم شغل منظم و وذو قيمة حقيقية</p>
+
+            <div class="about-points">
+              <div class="point"><strong>حلول عملية</strong><span>التركيز على احتياج المستخدم</span></div>
+              <div class="point"><strong>تطوير مستمر</strong><span>تعلم وتجربة وتحسين</span></div>
+            </div>
+          </article>
+       
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- التواصل -->
-  <section id="contact" class="section-padding">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-7">
-          <div class="custom-card p-4 p-md-5">
-            <h2 class="fw-bold text-primary mb-2 text-center" data-lang="contact_title">تواصل معي</h2>
-            <p class="text-soft text-center mb-4" data-lang="contact_sub">هل لديك مشروع أو فرصة عمل؟ أرسل لي رسالة مباشرة:</p>
-            <form id="contact-form">
-              <div class="mb-3">
-                <input id="input-name" type="text" class="form-control" placeholder="الاسم بالكامل" required />
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">TECHNICAL EXPERTISE </span>
+          <h2>المهارات والتقنيات</h2>
+          <p class="section-desc">التقنيات   المستخدمة في  المشاريع والتطبيقات.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-icon">5</div>
+            <h3>HTML5</h3>
+            <p>بناء هيكل صفحات الويب</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">3</div>
+            <h3>CSS3</h3>
+            <p>التنسيق والتصميم المتجاوب</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">JS</div>
+            <h3>JavaScript</h3>
+            <p>التفاعل ومنطق الواجهة</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">B</div>
+            <h3>Bootstrap</h3>
+            <p>بناء واجهات متجاوبة</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">R</div>
+            <h3>React</h3>
+            <p>أساسيات بناء واجهات تفاعلية</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">PHP</div>
+            <h3>PHP & OOP</h3>
+            <p>أساسيات البرمجة الخلفية</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">DB</div>
+            <h3>قواعد البيانات</h3>
+            <p>التعامل مع البيانات وتنظيمها</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">GH</div>
+            <h3>Git & GitHub</h3>
+            <p>إدارة الإصدارات ونشر المشاريع</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow"> SELEKTED WORK</span>
+          <h2>مشاريعي</h2>
+          <p class="section-desc">نماذج من مشاريعي .</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-cover" >
+             <img src="law-office.webp.png" alt="مكتب المحاماة" style="width: 100%;" height="100%" object-fit:cover,display:block,>
+            </div>
+            <div class="project-content">
+              <div class="project-top">
+                <h3>موقع مكتب محاماة</h3><span class="status">منشور</span>
               </div>
-              <div class="mb-3">
-                <input id="input-contact" type="text" class="form-control" placeholder="البريد الإلكتروني أو رقم الهاتف" required />
+              <p>موقع تعريفي متجاوب لعرض الخدمات القانونية ومعلومات المكتب مع وسيلة تواصل مباشرة عبر واتساب.</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span></div><a
+                class="project-link" href="https://ahmed32-hassan.github.io/lawyer-website/" target="_blank"
+                rel="noopener noreferrer">زيارة المشروع <span>↖</span></a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-cover">
+             <img src="portfolio.webp.png" alt="" style="width: 100%;" height="100%" object-fit:cover,display:block,>
+            </div>
+            <div class="project-content">
+              <div class="project-top">
+                <h3>الموقع الشخصي</h3><span class="status">نسخة تجريبية</span>
               </div>
-              <div class="mb-3">
-                <textarea id="input-message" rows="4" class="form-control" placeholder="اكتب رسالتك أو تفاصيل المشروع..." required></textarea>
+              <p>موقع شخصي للتعريف بي وعرض المهارات والمشاريع ووسائل التواصل، وهذه النسخة الجديدة قيد الاختبار.</p>
+              <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div><a class="project-link"
+                href="#home">أنت تتصفح المشروع الآن <span>↖</span></a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-cover">
+             <img src="ecommerce.webp.jpg" alt="" style="width: 100%;" height="100%" object-fit:cover,display:block,>
+            </div>
+            <div class="project-content">
+              <div class="project-top">
+                <h3>واجهة متجر إلكتروني</h3><span class="status pending">قيد التطوير</span>
               </div>
-              <button type="submit" class="btn btn-primary w-100 py-2" data-lang="contact_send">إرسال الرسالة</button>
+              <p>فكرة واجهة متجر لعرض المنتجات بطريقة منظمة وتسهيل وصول العميل إلى تفاصيل المنتج والطلب.</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-cover">
+            <img src="car-showroom.webp.jpg" alt="" style="width: 100%;" height="100%" object-fit:cover,display:block,>
+            </div>
+            <div class="project-content">
+              <div class="project-top">
+                <h3>منصة معرض سيارات</h3><span class="status pending">قيد التطوير</span>
+              </div>
+              <p>منصة لعرض السيارات وتفاصيلها مع إمكانية تنظيم المعروضات وتسهيل تواصل المهتمين.</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">خلينا نتواصل</span>
+          <h2>هل لديك فكرة أو مشروع</h2>
+          <p class="section-desc">يسعدني استقبال رسالتك أو معرفة المزيد عن مشروعك.</p>
+        </div>
+        <div class="contact-wrap">
+          <aside class="contact-card contact-info">
+            <h3>تواصل  مباشر</h3>
+            <p>يمكنك التواصل من خلال الروابط التالية، أو إرسال رسالة باستخدام النموذج وسيتم فتح واتساب برسالتك.</p>
+            <div class="socials">
+              <a href="https://wa.me/201015731520" target="_blank" rel="noopener noreferrer">واتساب</a>
+              <a href="https://www.facebook.com/share/1A6BMdmiSf/" target="_blank" rel="noopener noreferrer">فيسبوك</a>
+              <a href="https://www.tiktok.com/@abo_hassan1233" target="_blank" rel="noopener noreferrer">تيك توك</a>
+            </div>
+          </aside>
+          <div class="contact-card">
+            <form id="contactForm">
+              <div class="form-grid">
+                <div class="field"><label for="name">الاسم بالكامل</label><input id="name" name="name" type="text"
+                    placeholder="اكتب اسمك" required></div>
+                <div class="field"><label for="contactWay">وسيلة التواصل</label><input id="contactWay" name="contactWay"
+                    type="text" placeholder="رقم الهاتف أو البريد الإلكتروني" required></div>
+                <div class="field full"><label for="message">رسالتك</label><textarea id="message" name="message"
+                    placeholder="اكتب تفاصيل رسالتك هنا..." required></textarea></div>
+                <div class="field full"><button class="btn btn-primary" type="submit">إرسال عبر واتساب
+                    <span>↖</span></button></div>
+              </div>
+              <p class="form-note">لن يتم إرسال البيانات إلى خادم؛ سيُفتح واتساب برسالة جاهزة لمراجعتها وإرسالها.</p>
             </form>
-            <div class="d-flex flex-wrap gap-3 mt-4 justify-content-center">
-  <a href="https://wa.me/201015731520" class="btn btn-primary" target="_blank" rel="noopener noreferrer">واتساب</a>
-  <a href="https://www.facebook.com/share/1A6BMdmiSf/" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer">فيسبوك</a>
-  <a href="https://www.tiktok.com/@abo_hassan1233" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer">تيك توك</a>
-</div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- التذييل -->
-  <footer class="py-4 text-center text-soft mt-4">
-    <div class="container">
-      <p class="mb-0">&copy; <span id="year"></span> أحمد حسن - جميع الحقوق محفوظة</p>
-    </div>
+  <footer>
+    <div class="container footer-inner"><span>© <span id="year"></span> أحمد حسن — جميع الحقوق محفوظة</span><a
+        class="to-top" href="#home">العودة للأعلى ↑</a></div>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    const translations = {
-      ar: {
-        nav_brand: "أحمد حسن",
-        home: "الرئيسية", about: "من أنا", skills: "المهارات", projects: "المشاريع", education: "التعليم", contact: "تواصل معي",
-        hero_greeting: "أهلاً بك في معرض أعمالي",
-        hero_title: "أنا أحمد حسن، مطور ويب متكامل (Full-Stack Developer)",
-        hero_subtitle: "أصمم وأطور تطبيقات ويب متكاملة من البداية للنهاية؛ أجمع بين واجهات المستخدم العصرية وأنظمة التحكم وقواعد البيانات بكفاءة واحترافية.",
-        cta_projects: "استعرض مشاريعي", cta_contact: "تواصل معي",
-        about_title: "من أنا",
-        about_p1: "أهلاً بك، أنا أحمد حسن، مطور ويب متكامل (Full-Stack Developer). شغفي هو بناء حلول رقمية شاملة؛ لا أكتفي بتصميم الواجهات الجذابة والسريعة، بل أمتلك القدرة على بناء الأنظمة الخلفية وإدارة قواعد البيانات لتقديم تطبيقات ويب متكاملة وقوية.",
-        about_p2: "هدفي هو تقديم تجربة برمجية احترافية، من التخطيط والتطوير وصولاً إلى المتابعة المستمرة والدعم الفني بعد التسليم، لضمان استقرار وتطور أعمالك على الإنترنت.",
-        skills_title: "المهارات",
-        projects_title: "المشاريع المميزة",
-        proj1_title: "موقع مكتب محاماة", proj_live: "منشور",
-        proj1_desc: "موقع تعريفي احترافي ومتجاوب لمكتب محاماة، يعرض الخدمات القانونية، نبذة عن المكتب، وزر تواصل مباشر عبر واتساب.",
-        proj_visit: "زيارة الموقع",
-        proj2_title: "بورتفوليو شخصي تفاعلي",
-        proj2_desc: "معرض أعمال شخصي ثنائي اللغة مبني بـ Bootstrap 5 وReact لعرض المهارات والمشاريع.",
-        proj_here: "أنت هنا الآن",
-        proj3_title: "واجهة متجر إلكتروني", proj_plan: "قيد التطوير",
-        proj3_desc: "تصميم واجهة متجر إلكتروني عصرية لعرض المنتجات وتجهيز الطلب للإرسال المباشر.",
-        proj4_title: "معرض سيارات فاخرة",
-        proj4_desc: "منصة رقمية متقدمة لعرض السيارات الفاخرة مع نظام تصفية متطور، تفاصيل المواصفات، ونظام تواصل مباشر لحجز المعاينة.",
-        proj_soon: "قريباً",
-        education_title: "التعليم والتطوير",
-        edu1_title: "تطوير الواجهات الأمامية", edu1_place: "دراسة ذاتية وتطبيق عملي",
-        edu1_desc: "إتقان HTML5 وCSS3 وJavaScript وBootstrap 5 وأساسيات React لبناء مشاريع متجاوبة مرفوعة على GitHub Pages.",
-        edu2_title: "تطوير الأنظمة وقواعد البيانات (Back-End)", edu2_place: "مسار متقدم",
-        edu2_desc: "التعمق في PHP والبرمجة كائنية التوجه (OOP)، تصميم وإدارة قواعد البيانات، والعمل بإطار العمل الاحترافي Laravel.",
-        contact_title: "تواصل معي", contact_sub: "هل لديك مشروع أو فرصة عمل؟ أرسل لي رسالة مباشرة:",
-        input_name: "الاسم بالكامل", input_contact: "البريد الإلكتروني أو رقم الهاتف", input_message: "اكتب رسالتك أو تفاصيل المشروع...",
-        contact_send: "إرسال الرسالة"
-      },
-      en: {
-        nav_brand: "Ahmed Hassan",
-        home: "Home", about: "About", skills: "Skills", projects: "Projects", education: "Education", contact: "Contact",
-        hero_greeting: "Welcome to my portfolio",
-        hero_title: "I'm Ahmed Hassan, Full-Stack Developer",
-        hero_subtitle: "I design and develop integrated web applications from start to finish, combining modern user interfaces with back-end logic and databases.",
-        cta_projects: "View Projects", cta_contact: "Contact Me",
-        about_title: "About Me",
-        about_p1: "Welcome, I'm Ahmed Hassan, a Full-Stack Developer. My passion is building comprehensive digital solutions; I don't just design attractive and fast interfaces, I also have the ability to build back-end systems and manage databases to deliver robust, full-stack applications.",
-        about_p2: "My goal is to provide a professional programming experience, from planning and development to continuous follow-up and technical support after delivery, ensuring the stability and growth of your business online.",
-        skills_title: "Skills",
-        projects_title: "Featured Projects",
-        proj1_title: "Lawyer Office Website", proj_live: "Live",
-        proj1_desc: "A professional, responsive website for a law firm showcasing legal services, firm overview, and direct WhatsApp contact.",
-        proj_visit: "Visit Site",
-        proj2_title: "Interactive Personal Portfolio",
-        proj2_desc: "A bilingual personal portfolio built with Bootstrap 5 and React showcasing skills and projects.",
-        proj_here: "You Are Here",
-        proj3_title: "E-Commerce UI", proj_plan: "In Progress",
-        proj3_desc: "Modern e-commerce user interface for product display and direct order submission.",
-        proj4_title: "Luxury Car Showroom",
-        proj4_desc: "An advanced digital platform for showcasing luxury cars with filtering systems, detailed specs, and direct contact for booking.",
-        proj_soon: "Coming Soon",
-        education_title: "Education & Growth",
-        edu1_title: "Front-End Development", edu1_place: "Self-Learning & Practical Projects",
-        edu1_desc: "Mastering HTML5, CSS3, JavaScript, Bootstrap 5, and React fundamentals with live deployments on GitHub Pages.",
-        edu2_title: "Back-End & Database Development", edu2_place: "Advanced Track",
-        edu2_desc: "Delving into PHP and OOP, designing and managing databases, and working with the professional Laravel framework.",
-        contact_title: "Contact Me", contact_sub: "Have a project or job opportunity? Send a direct message:",
-        input_name: "Full Name", input_contact: "Email or Phone Number", input_message: "Write your message or project details...",
-        contact_send: "Send Message"
-      }
-    };
-
-    let currentLang = 'ar';
-
-    const langBtn = document.getElementById('lang-btn');
-    langBtn.addEventListener('click', () => {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-      langBtn.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
-      applyTranslations();
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
     });
 
-    function applyTranslations() {
-      const t = translations[currentLang];
-      document.querySelectorAll('[data-lang]').forEach(el => {
-        const key = el.getAttribute('data-lang');
-        if (t[key]) {
-          if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-            el.placeholder = t[key];
-          } else {
-            el.textContent = t[key];
-          }
-        }
-      });
-    }
-
-    // إرسال الرسالة إلى الواتساب مباشرة
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      const name = document.getElementById('input-name').value;
-      const contact = document.getElementById('input-contact').value;
-      const message = document.getElementById('input-message').value;
-
-      // رقم الواتساب المحدث (201015731520)
-      const myPhoneNumber = '201015731520';
-
-      const whatsappText = `*رسالة جديدة من البورتفوليو*\n\n*الاسم:* ${name}\n*الوسيلة:* ${contact}\n*الرسالة:* ${message}`;
-
-      const encodedText = encodeURIComponent(whatsappText);
-      const whatsappUrl = `https://wa.me/${myPhoneNumber}?text=${encodedText}`;
-
-      window.open(whatsappUrl, '_blank');
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const contact = document.getElementById("contactWay").value.trim();
+      const message = document.getElementById("message").value.trim();
+      if (!name || !contact || !message) return;
+      const text = `رسالة جديدة من الموقع الشخصي\n\nالاسم: ${name}\nوسيلة التواصل: ${contact}\nالرسالة: ${message}`;
+      const url = `https://wa.me/201015731520?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
     });
   </script>
 </body>
+
 </html>
